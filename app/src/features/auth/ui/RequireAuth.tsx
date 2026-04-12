@@ -12,7 +12,7 @@ export default function RequireAuth() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center px-5 text-base text-slate-600">
+      <div className="flex min-h-[40vh] items-center justify-center px-4 text-base text-slate-600">
         불러오는 중…
       </div>
     )

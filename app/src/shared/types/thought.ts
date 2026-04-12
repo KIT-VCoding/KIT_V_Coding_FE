@@ -40,3 +40,17 @@ export interface PostNodeResponse {
 export interface PostInsightResponse {
   insightNode: ThoughtNodeDto
 }
+
+/** POST `/api/sessions/{sessionId}/portfolio-report` 200 응답 */
+export interface PortfolioReportDto {
+  reportTitle: string
+  learningTopic: string
+  initialQuestion: string
+  coreExplorationProcess: string
+  understandingTurningPoint: string
+  revisedUnderstanding: string
+  finalSummary: string
+  unresolvedConcepts: string[]
+  nextLearningQuestions: string[]
+  oneLineReflection: string
+}

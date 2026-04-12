@@ -65,7 +65,7 @@ export default function DashboardPage() {
     <>
       <section className="mx-auto flex min-h-[calc(100vh-180px)] w-full max-w-3xl items-center">
         <div className="w-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)]">
-          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+          <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
                 Thought Trace Chat
@@ -81,7 +81,7 @@ export default function DashboardPage() {
             </button>
           </div>
 
-          <div className="h-[420px] space-y-4 overflow-y-auto bg-slate-50 px-5 py-4">
+          <div className="h-[420px] space-y-4 overflow-y-auto bg-slate-50 px-4 py-4">
             {messages.map((message) => (
               <div
                 key={message.id}

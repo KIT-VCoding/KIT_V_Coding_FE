@@ -184,9 +184,9 @@ export default function HomePage() {
   }
 
   return (
-    <div className="relative flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden bg-white/90 shadow-sm backdrop-blur-md lg:min-h-[calc(100dvh-5.5rem)]">
+    <div className="relative flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden bg-white/90 shadow-sm backdrop-blur-md dark:bg-[#141414] lg:min-h-[calc(100dvh-5.5rem)]">
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.12]"
         aria-hidden
         style={{
           backgroundImage:
@@ -197,7 +197,7 @@ export default function HomePage() {
       {error ? (
         <div
           role="alert"
-          className="relative z-10 w-full shrink-0 border-b border-rose-200/90 bg-rose-50/95 px-6 py-4 text-base leading-relaxed text-rose-900 sm:px-10 lg:px-12"
+          className="relative z-10 w-full shrink-0 border-b border-rose-200/90 bg-rose-50/95 px-4 py-4 text-base leading-relaxed text-rose-900 dark:border-rose-900/50 dark:bg-rose-950/60 dark:text-rose-100"
         >
           {error}
         </div>
@@ -205,14 +205,14 @@ export default function HomePage() {
 
       <div className="relative z-10 flex min-h-0 w-full flex-1 flex-col lg:flex-row">
         {/* 지난 세션 — 좌측 사이드바 (헤더 블록 없음) */}
-        <aside className="flex max-h-[46vh] w-full shrink-0 flex-col border-b border-slate-200/90 bg-white/40 lg:max-h-none lg:w-80 lg:border-b-0 lg:border-r xl:w-88">
-          <div className="shrink-0 space-y-2 border-b border-slate-200/80 bg-white/70 px-3 py-2.5 backdrop-blur-sm">
+        <aside className="flex max-h-[46vh] w-full shrink-0 flex-col border-b border-slate-200/90 bg-white/40 dark:border-neutral-800 dark:bg-neutral-900/50 lg:max-h-none lg:w-80 lg:border-b-0 lg:border-r xl:w-88">
+          <div className="shrink-0 space-y-2 border-b border-slate-200/80 bg-white/70 px-3 py-2.5 backdrop-blur-sm dark:border-neutral-800 dark:bg-neutral-900/75">
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="세션 검색…"
-              className="w-full rounded-lg border border-slate-200/90 bg-white px-2.5 py-1.5 text-xs text-slate-900 outline-none placeholder:text-slate-400 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-100"
+              className="w-full rounded-lg border border-slate-200/90 bg-white px-2.5 py-1.5 text-xs text-slate-900 outline-none placeholder:text-slate-400 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-100 dark:border-neutral-700 dark:bg-[#1c1c1c] dark:text-slate-100 dark:placeholder:text-neutral-500 dark:focus:border-indigo-500 dark:focus:ring-indigo-950"
             />
             <label className="sr-only" htmlFor="session-sort">
               정렬
@@ -221,28 +221,30 @@ export default function HomePage() {
               id="session-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
-              className="w-full rounded-lg border border-slate-200/90 bg-white px-2 py-1.5 text-xs text-slate-800 outline-none focus:border-indigo-400 focus:ring-1 focus:ring-indigo-100"
+              className="w-full rounded-lg border border-slate-200/90 bg-white px-2 py-1.5 text-xs text-slate-800 outline-none focus:border-indigo-400 focus:ring-1 focus:ring-indigo-100 scheme-light dark:scheme-dark dark:border-neutral-700 dark:bg-[#1c1c1c] dark:text-slate-200 dark:focus:border-indigo-500 dark:focus:ring-indigo-950"
             >
               <option value="updated">최근 수정순</option>
               <option value="title">제목 가나다순</option>
               <option value="questions">질문 수 많은 순</option>
             </select>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto px-2 py-2 sm:px-3">
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-2">
             {loading ? (
-              <p className="px-1 py-2 text-sm text-slate-500">불러오는 중…</p>
+              <p className="px-1 py-2 text-sm text-slate-500 dark:text-slate-400">불러오는 중…</p>
             ) : sessions.length === 0 ? (
-              <p className="px-2 py-8 text-center text-sm leading-relaxed text-slate-600">
+              <p className="px-2 py-8 text-center text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 세션이 없습니다. 오른쪽에서 새 세션을 만들 수 있습니다.
               </p>
             ) : displaySessions.length === 0 ? (
-              <p className="px-2 py-6 text-center text-sm text-slate-500">검색과 일치하는 세션이 없습니다.</p>
+              <p className="px-2 py-6 text-center text-sm text-slate-500 dark:text-slate-400">
+                검색과 일치하는 세션이 없습니다.
+              </p>
             ) : (
               <ul>
                 {displaySessions.map((s, i) => (
                   <li
                     key={s.id}
-                    className={`flex gap-2 border-slate-200/80 py-2.5 ${i > 0 ? 'border-t' : ''}`}
+                    className={`flex gap-2 border-slate-200/80 py-2.5 dark:border-neutral-700/80 ${i > 0 ? 'border-t' : ''}`}
                   >
                     {editingId === s.id ? (
                       <div className="flex min-w-0 flex-1 gap-2" onClick={(e) => e.stopPropagation()}>
@@ -251,7 +253,7 @@ export default function HomePage() {
                             value={editDraft}
                             onChange={(e) => setEditDraft(e.target.value)}
                             maxLength={255}
-                            className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                            className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:border-neutral-600 dark:bg-[#1c1c1c] dark:text-slate-100 dark:focus:ring-indigo-950"
                             autoFocus
                           />
                         </div>
@@ -268,7 +270,7 @@ export default function HomePage() {
                             type="button"
                             disabled={renamePendingId === s.id}
                             onClick={cancelRename}
-                            className="rounded-md border border-slate-300 px-2 py-1 text-[11px] font-medium text-slate-700 disabled:opacity-50"
+                            className="rounded-md border border-slate-300 px-2 py-1 text-[11px] font-medium text-slate-700 disabled:opacity-50 dark:border-neutral-600 dark:bg-neutral-800 dark:text-slate-200"
                           >
                             취소
                           </button>
@@ -278,27 +280,31 @@ export default function HomePage() {
                       <>
                         <Link
                           to={`/sessions/${s.id}`}
-                          className="min-w-0 flex-1 rounded-md py-0.5 pl-1 transition hover:bg-white/80"
+                          className="min-w-0 flex-1 rounded-md py-0.5 pl-1 transition hover:bg-white/80 dark:hover:bg-neutral-800/80"
                         >
-                          <p className="text-sm font-semibold leading-snug text-slate-900">{s.title}</p>
-                          <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                          <p className="text-sm font-semibold leading-snug text-slate-900 dark:text-slate-100">
+                            {s.title}
+                          </p>
+                          <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                             노드 {s.nodeCount} · 질문 {s.questionCount}
                             {s.hasInsight ? ' · 인사이트' : ''}
                           </p>
-                          <p className="mt-0.5 text-[11px] text-slate-500">{formatDateTime(s.updatedAt)}</p>
+                          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-500">
+                            {formatDateTime(s.updatedAt)}
+                          </p>
                         </Link>
                         <div className="flex shrink-0 flex-col justify-start gap-1 pt-0.5">
                           <button
                             type="button"
                             onClick={(e) => startRename(s, e)}
-                            className="rounded border border-slate-200 bg-white/90 px-2 py-1 text-[11px] font-medium text-slate-700 shadow-sm hover:border-indigo-300 hover:text-indigo-800"
+                            className="rounded border border-slate-200 bg-white/90 px-2 py-1 text-[11px] font-medium text-slate-700 shadow-sm hover:border-indigo-300 hover:text-indigo-800 dark:border-neutral-600 dark:bg-neutral-800 dark:text-slate-200 dark:hover:border-indigo-500 dark:hover:text-indigo-300"
                           >
                             제목 수정
                           </button>
                           <button
                             type="button"
                             onClick={(e) => void handleDelete(s.id, e)}
-                            className="rounded border border-slate-200 bg-white/90 px-2 py-1 text-[11px] font-medium text-slate-600 shadow-sm hover:border-rose-300 hover:text-rose-800"
+                            className="rounded border border-slate-200 bg-white/90 px-2 py-1 text-[11px] font-medium text-slate-600 shadow-sm hover:border-rose-300 hover:text-rose-800 dark:border-neutral-600 dark:bg-neutral-800 dark:text-slate-300 dark:hover:border-rose-500 dark:hover:text-rose-300"
                           >
                             삭제
                           </button>
@@ -313,39 +319,55 @@ export default function HomePage() {
         </aside>
 
         {/* 새 학습 세션 — 메인 */}
-        <main className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-white/30">
-          <div className="flex flex-1 flex-col items-center overflow-y-auto px-5 py-8 sm:px-10 lg:px-12 lg:py-10">
+        <main className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-white/30 dark:bg-[#141414]/90">
+          <div className="flex flex-1 flex-col items-center overflow-y-auto px-4 py-8">
             <div className="w-full max-w-xl space-y-8">
               {!loading && sessions.length > 0 ? (
-                <section className="rounded-2xl border border-slate-200/80 bg-white/75 p-5 shadow-sm backdrop-blur-sm sm:p-6">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">학습 요약</h2>
-                  <p className="mt-1 text-sm text-slate-600">목록 API 기준으로 집계한 값입니다.</p>
+                <section className="rounded-2xl border border-slate-200/80 bg-white/75 p-5 shadow-sm backdrop-blur-sm dark:border-neutral-800 dark:bg-[#1c1c1c]/95 sm:p-6">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    학습 요약
+                  </h2>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">목록 API 기준으로 집계한 값입니다.</p>
                   <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    <div className="rounded-xl bg-slate-50/90 px-3 py-3">
-                      <dt className="text-[11px] font-medium text-slate-500">세션</dt>
-                      <dd className="mt-0.5 text-lg font-bold tabular-nums text-slate-900">{stats.n}</dd>
+                    <div className="rounded-xl bg-slate-50/90 px-3 py-3 dark:bg-neutral-800/80">
+                      <dt className="text-[11px] font-medium text-slate-500 dark:text-slate-400">세션</dt>
+                      <dd className="mt-0.5 text-lg font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                        {stats.n}
+                      </dd>
                     </div>
-                    <div className="rounded-xl bg-slate-50/90 px-3 py-3">
-                      <dt className="text-[11px] font-medium text-slate-500">누적 질문</dt>
-                      <dd className="mt-0.5 text-lg font-bold tabular-nums text-slate-900">{stats.questions}</dd>
+                    <div className="rounded-xl bg-slate-50/90 px-3 py-3 dark:bg-neutral-800/80">
+                      <dt className="text-[11px] font-medium text-slate-500 dark:text-slate-400">누적 질문</dt>
+                      <dd className="mt-0.5 text-lg font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                        {stats.questions}
+                      </dd>
                     </div>
-                    <div className="rounded-xl bg-slate-50/90 px-3 py-3">
-                      <dt className="text-[11px] font-medium text-slate-500">노드</dt>
-                      <dd className="mt-0.5 text-lg font-bold tabular-nums text-slate-900">{stats.nodes}</dd>
+                    <div className="rounded-xl bg-slate-50/90 px-3 py-3 dark:bg-neutral-800/80">
+                      <dt className="text-[11px] font-medium text-slate-500 dark:text-slate-400">노드</dt>
+                      <dd className="mt-0.5 text-lg font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                        {stats.nodes}
+                      </dd>
                     </div>
-                    <div className="rounded-xl bg-slate-50/90 px-3 py-3">
-                      <dt className="text-[11px] font-medium text-slate-500">인사이트 세션</dt>
-                      <dd className="mt-0.5 text-lg font-bold tabular-nums text-slate-900">{stats.withInsight}</dd>
+                    <div className="rounded-xl bg-slate-50/90 px-3 py-3 dark:bg-neutral-800/80">
+                      <dt className="text-[11px] font-medium text-slate-500 dark:text-slate-400">인사이트 세션</dt>
+                      <dd className="mt-0.5 text-lg font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                        {stats.withInsight}
+                      </dd>
                     </div>
                   </dl>
                 </section>
               ) : null}
 
               {recentSession ? (
-                <section className="rounded-2xl border border-indigo-200/80 bg-indigo-50/50 p-4 sm:p-5">
-                  <p className="text-xs font-semibold text-indigo-900">가장 최근에 수정된 세션</p>
-                  <p className="mt-1 truncate text-sm font-medium text-slate-800">{recentSession.title}</p>
-                  <p className="mt-0.5 text-xs text-slate-600">{formatDateTime(recentSession.updatedAt)}</p>
+                <section className="rounded-2xl border border-indigo-200/80 bg-indigo-50/50 p-4 dark:border-indigo-900/50 dark:bg-indigo-950/35 sm:p-5">
+                  <p className="text-xs font-semibold text-indigo-900 dark:text-indigo-200">
+                    가장 최근에 수정된 세션
+                  </p>
+                  <p className="mt-1 truncate text-sm font-medium text-slate-800 dark:text-slate-100">
+                    {recentSession.title}
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                    {formatDateTime(recentSession.updatedAt)}
+                  </p>
                   <Link
                     to={`/sessions/${recentSession.id}`}
                     className="mt-3 inline-flex rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
@@ -355,25 +377,25 @@ export default function HomePage() {
                 </section>
               ) : null}
 
-              <section className="rounded-2xl border border-slate-200/90 bg-white/85 p-6 shadow-md backdrop-blur-sm sm:p-8">
-                <h1 className="text-center text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              <section className="rounded-2xl border border-slate-200/90 bg-white/85 p-6 shadow-md backdrop-blur-sm dark:border-neutral-800 dark:bg-[#1c1c1c]/95 sm:p-8">
+                <h1 className="text-center text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
                   새 학습 세션
                 </h1>
-                <p className="mt-3 text-center text-sm leading-relaxed text-slate-600">
+                <p className="mt-3 text-center text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   주제나 첫 질문을 적으면 새 세션이 열립니다. 채팅으로 탐구하고 마인드맵·학습 회고로 정리할 수
                   있습니다.
                 </p>
-                <ul className="mt-6 space-y-2 text-left text-sm leading-relaxed text-slate-600">
+                <ul className="mt-6 space-y-2 text-left text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   <li className="flex gap-2">
-                    <span className="font-semibold text-indigo-600">1.</span>
+                    <span className="font-semibold text-indigo-600 dark:text-indigo-400">1.</span>
                     제목은 나중에 세션 안에서도 바꿀 수 있어요.
                   </li>
                   <li className="flex gap-2">
-                    <span className="font-semibold text-indigo-600">2.</span>
+                    <span className="font-semibold text-indigo-600 dark:text-indigo-400">2.</span>
                     왼쪽 목록에서 제목 수정·삭제는 즉시 API에 반영됩니다.
                   </li>
                   <li className="flex gap-2">
-                    <span className="font-semibold text-indigo-600">3.</span>
+                    <span className="font-semibold text-indigo-600 dark:text-indigo-400">3.</span>
                     검색·정렬은 브라우저에서만 동작하고 서버를 다시 부르지 않아요.
                   </li>
                 </ul>
@@ -383,7 +405,7 @@ export default function HomePage() {
                     onChange={(e) => setTitle(e.target.value)}
                     maxLength={255}
                     placeholder="예: 광합성이 궁금해요"
-                    className="min-h-[48px] w-full rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                    className="min-h-[48px] w-full rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-slate-100 dark:placeholder:text-neutral-500 dark:focus:ring-indigo-950/60"
                   />
                   <button
                     type="submit"

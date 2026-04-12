@@ -48,7 +48,7 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col justify-center px-4 py-12 sm:px-6 lg:max-w-xl">
+    <div className="mx-auto flex w-full max-w-lg flex-col justify-center px-4 py-12 lg:max-w-xl">
       <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-8 shadow-lg sm:p-10">
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">회원가입</h1>
         <p className="mt-3 text-base leading-relaxed text-slate-600">이메일로 계정을 만듭니다.</p>

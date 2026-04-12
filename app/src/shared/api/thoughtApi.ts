@@ -1,4 +1,5 @@
 import type {
+  PortfolioReportDto,
   PostInsightResponse,
   PostNodePayload,
   PostNodeResponse,
@@ -122,6 +123,70 @@ export async function postInsight(sessionId: number): Promise<PostInsightRespons
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
       return await apiFetch<PostInsightResponse>(path, init)
+    } catch (e) {
+      last = e
+      if (attempt < maxAttempts - 1 && isRetriableGatewayError(e)) {
+        await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)))
+        continue
+      }
+      throw e
+    }
+  }
+  throw last
+}
+
+function coercePortfolioReport(raw: unknown): PortfolioReportDto {
+  if (!raw || typeof raw !== 'object') {
+    throw new Error('포트폴리오 보고서 응답 형식이 올바르지 않습니다.')
+  }
+  const o = raw as Record<string, unknown>
+  const str = (...keys: string[]) => {
+    for (const k of keys) {
+      const v = o[k]
+      if (v != null && typeof v !== 'object') return String(v)
+    }
+    return ''
+  }
+  const strList = (...keys: string[]) => {
+    for (const k of keys) {
+      const v = o[k]
+      if (Array.isArray(v)) return v.map((item) => String(item))
+    }
+    return []
+  }
+  return {
+    reportTitle: str('reportTitle', 'report_title'),
+    learningTopic: str('learningTopic', 'learning_topic'),
+    initialQuestion: str('initialQuestion', 'initial_question'),
+    coreExplorationProcess: str('coreExplorationProcess', 'core_exploration_process'),
+    understandingTurningPoint: str('understandingTurningPoint', 'understanding_turning_point'),
+    revisedUnderstanding: str('revisedUnderstanding', 'revised_understanding'),
+    finalSummary: str('finalSummary', 'final_summary'),
+    unresolvedConcepts: strList('unresolvedConcepts', 'unresolved_concepts'),
+    nextLearningQuestions: strList('nextLearningQuestions', 'next_learning_questions'),
+    oneLineReflection: str('oneLineReflection', 'one_line_reflection'),
+  }
+}
+
+/**
+ * 세션 로그 기반 학습 포트폴리오 보고서(JSON) 생성.
+ * `analysisJson`에 `reportTitle` 등이 있으면 백엔드가 AI 호출을 건너뛸 수 있습니다.
+ */
+export async function postPortfolioReport(
+  sessionId: number,
+  options?: { analysisJson?: Record<string, unknown> },
+): Promise<PortfolioReportDto> {
+  const path = `/api/sessions/${sessionId}/portfolio-report`
+  const analysisJson = options?.analysisJson
+  const body =
+    analysisJson != null && Object.keys(analysisJson).length > 0 ? { analysisJson } : {}
+  const init = { method: 'POST' as const, body: JSON.stringify(body) }
+  let last: unknown
+  const maxAttempts = 2
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      const raw = await apiFetch<unknown>(path, init)
+      return coercePortfolioReport(raw)
     } catch (e) {
       last = e
       if (attempt < maxAttempts - 1 && isRetriableGatewayError(e)) {
