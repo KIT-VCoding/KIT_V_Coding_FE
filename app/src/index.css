@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  --mindmap-grid: #e2e8f0;
+}
+
+html.dark {
+  --mindmap-grid: #3a3a3a;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #0f172a;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html.dark body {
+  color: #e2e8f0;
+  background: #141414;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 채팅 등 세로 스크롤 — 라이트/다크 트랙·썸 색 */
+.scrollbar-chat {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+html.dark .scrollbar-chat {
+  scrollbar-color: #4a4a4a #141414;
+}
+
+.scrollbar-chat::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-chat::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-chat::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: #cbd5e1;
+}
+
+html.dark .scrollbar-chat::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+html.dark .scrollbar-chat::-webkit-scrollbar-thumb {
+  background-color: #4a4a4a;
+}

@@ -1,0 +1,12 @@
+{
+  "name": "kit",
+  "private": true,
+  "scripts": {
+    "dev": "yarn --cwd app dev",
+    "build": "yarn --cwd app build",
+    "lint": "yarn --cwd app lint",
+    "lint:fix": "yarn --cwd app lint:fix",
+    "format": "yarn --cwd app format",
+    "preview": "yarn --cwd app preview"
+  }
+}

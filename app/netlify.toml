@@ -1,0 +1,17 @@
+[build]
+  command = "yarn build"
+  publish = "dist"
+
+# VITE_API_BASE_URL이 빌드에 없으면 브라우저는 /api 로 요청합니다.
+# 이때 아래 /api 프록시가 없으면 /* SPA 폴백이 /api 까지 index.html 로 덮어씁니다.
+# 백엔드 주소가 다르면 `to` 를 수정하거나, Netlify 환경 변수에 VITE_API_BASE_URL 을 넣고 재빌드하세요.
+[[redirects]]
+  from = "/api/*"
+  to = "http://ec2-13-124-2-12.ap-northeast-2.compute.amazonaws.com:8080/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
