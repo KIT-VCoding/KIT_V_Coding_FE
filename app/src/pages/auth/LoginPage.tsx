@@ -50,60 +50,60 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col justify-center px-4 py-12 lg:max-w-xl">
-      <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-8 shadow-lg sm:p-10">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">로그인</h1>
-        <p className="mt-3 text-base leading-relaxed text-slate-600">
-          이메일과 비밀번호로 로그인하세요.
-        </p>
+    <div className="w-full max-w-sm sm:max-w-md">
+      <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-lg dark:border-neutral-800 dark:bg-[#1c1c1c] sm:p-7">
+        <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">로그인</h1>
 
         {justRegistered ? (
-          <p className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-base leading-relaxed text-emerald-950">
+          <p className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/90 px-3 py-2.5 text-sm leading-relaxed text-emerald-950 dark:border-emerald-800/60 dark:bg-emerald-950/35 dark:text-emerald-100">
             회원가입이 완료되었습니다. 이메일과 비밀번호로 로그인해 주세요.
           </p>
         ) : null}
 
         {error ? (
-          <p className="mt-5 rounded-xl border border-rose-200 bg-rose-50/90 px-4 py-3 text-base leading-relaxed text-rose-900">
+          <p className="mt-4 rounded-xl border border-rose-200 bg-rose-50/90 px-3 py-2.5 text-sm leading-relaxed text-rose-900 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-100">
             {error}
           </p>
         ) : null}
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <label className="block">
-            <span className="text-sm font-semibold text-slate-800">이메일</span>
+            <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">이메일</span>
             <input
               type="email"
               autoComplete="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3 text-base text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-100 dark:border-neutral-600 dark:bg-neutral-900 dark:text-slate-100 dark:focus:border-purple-500 dark:focus:bg-[#141414] dark:focus:ring-purple-950/60"
             />
           </label>
           <label className="block">
-            <span className="text-sm font-semibold text-slate-800">비밀번호</span>
+            <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">비밀번호</span>
             <input
               type="password"
               autoComplete="current-password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3 text-base text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-100 dark:border-neutral-600 dark:bg-neutral-900 dark:text-slate-100 dark:focus:border-purple-500 dark:focus:bg-[#141414] dark:focus:ring-purple-950/60"
             />
           </label>
           <button
             type="submit"
             disabled={pending}
-            className="w-full rounded-xl bg-indigo-600 py-3.5 text-base font-semibold text-white shadow-md transition hover:bg-indigo-700 disabled:pointer-events-none disabled:opacity-60"
+            className="w-full rounded-xl bg-purple-600 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-purple-700 disabled:pointer-events-none disabled:opacity-60"
           >
             {pending ? '로그인 중…' : '로그인'}
           </button>
         </form>
 
-        <p className="mt-8 text-center text-base leading-relaxed text-slate-600">
+        <p className="mt-6 text-center text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           계정이 없으신가요?{' '}
-          <Link to="/signup" className="font-semibold text-indigo-700 hover:text-indigo-900 hover:underline">
+          <Link
+            to="/signup"
+            className="font-semibold text-purple-700 hover:text-purple-900 hover:underline dark:text-purple-400 dark:hover:text-purple-300"
+          >
             회원가입
           </Link>
         </p>

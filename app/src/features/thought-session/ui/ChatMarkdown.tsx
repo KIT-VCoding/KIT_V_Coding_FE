@@ -54,7 +54,7 @@ const components: Components = {
     return (
       <a
         href={href}
-        className="font-medium text-indigo-600 underline-offset-2 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"
+        className="font-medium text-purple-600 underline-offset-2 hover:text-purple-800 dark:text-purple-400 dark:hover:text-purple-300"
         target="_blank"
         rel="noopener noreferrer"
       >

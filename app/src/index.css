@@ -70,3 +70,52 @@ html.dark .scrollbar-chat::-webkit-scrollbar-track {
 html.dark .scrollbar-chat::-webkit-scrollbar-thumb {
   background-color: #4a4a4a;
 }
+
+/* 마인드맵 좌하단 확대·축소 — @xyflow/react v12는 --xy-controls-* 변수 사용 */
+.react-flow.mindmap-react-flow {
+  --xy-controls-box-shadow: 0 2px 10px rgb(15 23 42 / 0.14);
+  --xy-controls-button-background-color: #ffffff;
+  --xy-controls-button-background-color-hover: #f1f5f9;
+  --xy-controls-button-color: #334155;
+  --xy-controls-button-color-hover: #0f172a;
+  --xy-controls-button-border-color: #e2e8f0;
+}
+
+.react-flow.mindmap-react-flow .react-flow__controls {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.react-flow.mindmap-react-flow .react-flow__controls-button {
+  width: 30px;
+  height: 30px;
+}
+
+.react-flow.mindmap-react-flow .react-flow__controls-button svg {
+  max-width: 16px;
+  max-height: 16px;
+}
+
+.react-flow.mindmap-react-flow .react-flow__controls-button:hover {
+  background: var(
+    --xy-controls-button-background-color-hover,
+    var(--xy-controls-button-background-color-hover-default)
+  );
+  color: var(--xy-controls-button-color-hover, var(--xy-controls-button-color-hover-default));
+}
+
+html.dark .react-flow.mindmap-react-flow {
+  --xy-controls-box-shadow: 0 2px 14px rgb(0 0 0 / 0.5);
+  --xy-controls-button-background-color: #2a2a2a;
+  --xy-controls-button-background-color-hover: #3a3a3a;
+  --xy-controls-button-color: #e2e8f0;
+  --xy-controls-button-color-hover: #f8fafc;
+  --xy-controls-button-border-color: #404040;
+}
+
+html.dark .react-flow.mindmap-react-flow .react-flow__controls {
+  border-color: #525252;
+  background: #2a2a2a;
+}

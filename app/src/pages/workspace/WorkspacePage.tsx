@@ -26,7 +26,7 @@ import { canAccessSession } from '../../shared/lib/sessionScope'
 import type { PortfolioReportDto, SessionDto, ThoughtNodeDto } from '../../shared/types/thought'
 import { formatDateTime } from '../../shared/lib/format'
 
-const CHAT_INPUT_MIN_H = 44
+const CHAT_INPUT_MIN_H = 36
 const CHAT_INPUT_MAX_H = 220
 
 /** 마인드맵 / 학습 회고 / 포트폴리오 상단 툴바 공통 */
@@ -38,7 +38,7 @@ const WORKSPACE_TOOLBAR_DESC = 'text-[14px] leading-relaxed text-slate-600 dark:
 const WORKSPACE_TOOLBAR_DESC_EMPHASIS = 'text-[14px] leading-relaxed text-slate-700 dark:text-slate-300'
 
 const WORKSPACE_ACTION_BUTTON =
-  'inline-flex min-h-[34px] min-w-[7rem] w-full max-w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-indigo-600 px-2 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:pointer-events-none disabled:opacity-50 sm:w-auto'
+  'inline-flex min-h-[34px] min-w-[7rem] w-full max-w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-purple-600 px-2 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-purple-700 disabled:pointer-events-none disabled:opacity-50 sm:w-auto'
 
 function WorkspaceToolbarActions({ children }: { children?: ReactNode }) {
   return (
@@ -366,7 +366,7 @@ export default function WorkspacePage() {
           </p>
           <Link
             to="/"
-            className="mt-6 inline-flex rounded-xl bg-indigo-600 px-6 py-3 text-base font-semibold text-white shadow-md transition hover:bg-indigo-700"
+            className="mt-6 inline-flex rounded-xl bg-purple-600 px-6 py-3 text-base font-semibold text-white shadow-md transition hover:bg-purple-700"
           >
             홈으로
           </Link>
@@ -381,7 +381,7 @@ export default function WorkspacePage() {
         <div className="min-w-0">
           <Link
             to="/"
-            className="inline-block text-xs font-semibold text-indigo-700 hover:text-indigo-900 hover:underline dark:text-indigo-400 dark:hover:text-indigo-200"
+            className="inline-block text-xs font-semibold text-purple-700 hover:text-purple-900 hover:underline dark:text-purple-400 dark:hover:text-purple-200"
           >
             ← 세션 목록
           </Link>
@@ -422,9 +422,9 @@ export default function WorkspacePage() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setTab(t.id)}
-                        className={`shrink-0 whitespace-nowrap border-b-2 border-transparent pb-0.5 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 ${
+                        className={`shrink-0 whitespace-nowrap border-b-2 border-transparent pb-0.5 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 ${
                           active
-                            ? 'border-indigo-600 font-medium text-slate-900 dark:border-indigo-400 dark:text-slate-100'
+                            ? 'border-purple-600 font-medium text-slate-900 dark:border-purple-400 dark:text-slate-100'
                             : 'text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-slate-200'
                         }`}
                       >
@@ -446,7 +446,7 @@ export default function WorkspacePage() {
       ) : null}
 
       {tab === 'chat' ? (
-        <section className="grid min-h-0 w-full min-w-0 flex-1 grid-cols-1 gap-0 overflow-hidden xl:grid-cols-[minmax(280px,380px)_minmax(0,1fr)] xl:items-stretch xl:gap-0">
+        <section className="grid min-h-0 w-full min-w-0 flex-1 grid-cols-1 gap-0 overflow-hidden xl:grid-cols-[minmax(220px,280px)_minmax(0,1fr)] xl:items-stretch xl:gap-0">
           <aside className="order-2 flex min-h-0 flex-col overflow-hidden border-slate-200/80 bg-white px-4 pb-4 pt-2 dark:border-neutral-800 dark:bg-[#141414] xl:order-1 xl:border-r">
             <div className="min-w-0 shrink-0">
               <h3 className="text-base font-bold tracking-tight text-slate-900 dark:text-white">학습 회고 인사이트</h3>
@@ -521,7 +521,7 @@ export default function WorkspacePage() {
                   aria-busy="true"
                 >
                   <span
-                    className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-indigo-500 border-t-transparent dark:border-indigo-400"
+                    className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-purple-500 border-t-transparent dark:border-purple-400"
                     aria-hidden
                   />
                   <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
@@ -532,16 +532,16 @@ export default function WorkspacePage() {
             </div>
             <form
               onSubmit={handleSend}
-              className="shrink-0 border-t border-slate-200/80 bg-white px-4 py-2 sm:py-2.5 dark:border-neutral-800 dark:bg-[#141414]"
+              className="shrink-0 border-t border-slate-200/80 bg-white px-4 py-1.5 sm:py-2 dark:border-neutral-800 dark:bg-[#141414]"
             >
-              <div className="mb-2 flex flex-col gap-2 text-sm leading-snug text-slate-800 sm:flex-row sm:flex-wrap sm:gap-4 dark:text-slate-200">
+              <div className="mb-1.5 flex flex-col gap-1.5 text-sm leading-snug text-slate-800 sm:flex-row sm:flex-wrap sm:gap-3 dark:text-slate-200">
                 <label className="inline-flex cursor-pointer items-center gap-2.5">
                   <input
                     type="radio"
                     name="branch"
                     checked={branchMode === 'continue'}
                     onChange={() => setBranchMode('continue')}
-                    className="h-4 w-4 accent-indigo-600"
+                    className="h-4 w-4 accent-purple-600"
                   />
                   이어서 탐구 (마지막 AI 답변 아래)
                 </label>
@@ -551,37 +551,43 @@ export default function WorkspacePage() {
                     name="branch"
                     checked={branchMode === 'root'}
                     onChange={() => setBranchMode('root')}
-                    className="h-4 w-4 accent-indigo-600"
+                    className="h-4 w-4 accent-purple-600"
                   />
                   새 뿌리 질문
                 </label>
               </div>
-              <div className="flex items-end gap-1 rounded-xl border border-slate-300 bg-white p-1.5 dark:border-neutral-700 dark:bg-[#1c1c1c]">
+              <p className="mb-1 text-[13px] leading-snug text-slate-500 dark:text-slate-400">
+                <span className="font-medium text-slate-600 dark:text-slate-300">이어서 탐구</span>는 마지막 AI 답변
+                아래에 이어 붙습니다(추가 질문·이해 수정).{' '}
+                <span className="font-medium text-slate-600 dark:text-slate-300">새 뿌리 질문</span>은 맨 위 줄기에서
+                새 질문으로 따로 시작합니다.
+              </p>
+              <div className="flex items-end gap-0.5 rounded-xl border border-slate-300 bg-white pr-0.5 pb-0.5 dark:border-neutral-700 dark:bg-[#1c1c1c]">
                 <textarea
                   ref={inputRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   rows={1}
                   placeholder="질문 또는 이해를 수정·심화한 내용을 입력하세요."
+                  style={{ minHeight: CHAT_INPUT_MIN_H }}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && !e.shiftKey) {
                       e.preventDefault()
                       void submitMessage()
                     }
                   }}
-                  className="scrollbar-chat max-h-[220px] min-h-[44px] flex-1 resize-none overflow-y-auto bg-transparent px-2 py-2 text-base leading-relaxed text-slate-900 outline-none placeholder:text-slate-400 dark:text-slate-100 dark:placeholder:text-neutral-500"
+                  className="scrollbar-chat max-h-[220px] min-h-0 flex-1 resize-none overflow-y-auto bg-transparent py-1.5 pl-3 pr-1 text-base leading-snug text-slate-900 outline-none placeholder:text-slate-400 dark:text-slate-100 dark:placeholder:text-neutral-500"
                 />
                 <button
                   type="button"
                   aria-label={sending ? '전송 중' : '보내기'}
                   disabled={sending || !input.trim()}
                   onClick={() => void submitMessage()}
-                  className="mb-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-indigo-600 transition hover:bg-indigo-50 disabled:pointer-events-none disabled:opacity-40 dark:text-indigo-400 dark:hover:bg-neutral-800"
+                  className="mb-0 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-purple-600 transition hover:bg-purple-50 disabled:pointer-events-none disabled:opacity-40 dark:text-purple-400 dark:hover:bg-neutral-800"
                 >
-                  <IconSend className="h-5 w-5" />
+                  <IconSend className="h-4 w-4" />
                 </button>
               </div>
-              <p className="mt-1.5 text-xs text-slate-500 dark:text-neutral-500">Enter로 전송 · Shift+Enter로 줄바꿈</p>
             </form>
           </div>
         </section>
@@ -691,7 +697,7 @@ export default function WorkspacePage() {
               aria-busy="true"
             >
               <span
-                className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-indigo-500 border-t-transparent dark:border-indigo-400"
+                className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-purple-500 border-t-transparent dark:border-purple-400"
                 aria-hidden
               />
               <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
@@ -822,11 +828,11 @@ export default function WorkspacePage() {
               </section>
 
               {portfolioReport.oneLineReflection ? (
-                <footer className="rounded-xl border border-indigo-200/80 bg-indigo-50/90 px-6 py-5 dark:border-indigo-900/50 dark:bg-indigo-950/35">
-                  <p className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+                <footer className="rounded-xl border border-purple-200/80 bg-purple-50/90 px-6 py-5 dark:border-purple-900/50 dark:bg-purple-950/35">
+                  <p className="text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300">
                     한 줄 회고
                   </p>
-                  <p className="mt-3 text-lg font-medium italic leading-snug text-indigo-950 dark:text-indigo-100">
+                  <p className="mt-3 text-lg font-medium italic leading-snug text-purple-950 dark:text-purple-100">
                     {portfolioReport.oneLineReflection}
                   </p>
                 </footer>

@@ -16,7 +16,7 @@ export default function SessionDetailPage() {
         <p className="text-sm text-slate-700">해당 기록을 찾을 수 없습니다.</p>
         <Link
           to="/"
-          className="mt-4 inline-flex rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700"
+          className="mt-4 inline-flex rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-purple-300 hover:text-purple-700"
         >
           대시보드로 돌아가기
         </Link>
@@ -27,7 +27,7 @@ export default function SessionDetailPage() {
   return (
     <section className="space-y-4">
       <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-        <Link to="/" className="text-sm font-medium text-indigo-600 hover:text-indigo-700">
+        <Link to="/" className="text-sm font-medium text-purple-600 hover:text-purple-700">
           ← 대시보드
         </Link>
         <h2 className="mt-2 text-xl font-bold text-slate-900">{session.title}</h2>

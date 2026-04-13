@@ -67,7 +67,7 @@ export default function DashboardPage() {
         <div className="w-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)]">
           <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              <p className="text-xs font-semibold uppercase tracking-wider text-purple-600">
                 Thought Trace Chat
               </p>
               <h2 className="text-base font-semibold text-slate-900">사고 기록 대화창</h2>
@@ -75,7 +75,7 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={() => setShowVisualization(true)}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-indigo-400 hover:text-indigo-700"
+              className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-purple-400 hover:text-purple-700"
             >
               시각화 자료 보기
             </button>
@@ -92,7 +92,7 @@ export default function DashboardPage() {
                 <div
                   className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                     message.role === 'user'
-                      ? 'bg-indigo-600 text-white'
+                      ? 'bg-purple-600 text-white'
                       : 'border border-slate-200 bg-white text-slate-700'
                   }`}
                 >
@@ -109,12 +109,12 @@ export default function DashboardPage() {
                 onChange={(event) => setChatInput(event.target.value)}
                 placeholder="질문이나 생각을 입력하세요."
                 rows={2}
-                className="min-h-[56px] flex-1 resize-none rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                className="min-h-[56px] flex-1 resize-none rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
               />
               <button
                 type="button"
                 onClick={handleSend}
-                className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700"
+                className="rounded-xl bg-purple-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-purple-700"
               >
                 전송
               </button>

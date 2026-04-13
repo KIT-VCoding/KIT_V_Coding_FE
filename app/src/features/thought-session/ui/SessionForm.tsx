@@ -104,7 +104,7 @@ export default function SessionForm({ onSubmit }: SessionFormProps) {
       <button
         type="submit"
         disabled={!canSubmit}
-        className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+        className="w-full rounded-lg bg-purple-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:bg-slate-300"
       >
         기록 저장하기
       </button>
@@ -128,7 +128,7 @@ function Field({ label, name, value, onChange, placeholder, textarea = false }: 
     onChange,
     placeholder,
     className:
-      'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100',
+      'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100',
   }
 
   return (

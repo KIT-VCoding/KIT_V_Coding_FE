@@ -17,7 +17,7 @@ export default function SessionCard({ session, onDelete }: SessionCardProps) {
           <h3 className="text-base font-semibold text-slate-900">{session.title}</h3>
           <p className="mt-1 text-xs text-slate-500">생성: {formatDateTime(session.createdAt)}</p>
         </div>
-        <span className="rounded-full bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-700">
+        <span className="rounded-full bg-purple-50 px-2 py-1 text-xs font-semibold text-purple-700">
           변화 점수 {shiftScore}
         </span>
       </div>
@@ -25,7 +25,7 @@ export default function SessionCard({ session, onDelete }: SessionCardProps) {
       <div className="mt-4 flex items-center gap-2">
         <Link
           to={`/sessions/${session.id}`}
-          className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700"
+          className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-purple-300 hover:text-purple-700"
         >
           상세 보기
         </Link>

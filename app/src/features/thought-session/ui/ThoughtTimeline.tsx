@@ -24,7 +24,7 @@ export default function ThoughtTimeline({ session }: ThoughtTimelineProps) {
           key={item.title}
           className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
         >
-          <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600">
+          <p className="text-xs font-semibold uppercase tracking-wide text-purple-600">
             Step {idx + 1}
           </p>
           <h3 className="mt-1 text-base font-semibold text-slate-900">{item.title}</h3>

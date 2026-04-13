@@ -26,9 +26,9 @@ type ThoughtData = {
 function ThoughtNode({ data }: NodeProps<Node<ThoughtData, 'thought'>>) {
   const palette: Record<ThoughtNodeType, string> = {
     QUESTION: 'border-amber-300 bg-amber-50',
-    AI_ANSWER: 'border-indigo-300 bg-indigo-50',
+    AI_ANSWER: 'border-purple-300 bg-purple-50',
     REVISION: 'border-emerald-300 bg-emerald-50',
-    INSIGHT: 'border-violet-400 bg-violet-50',
+    INSIGHT: 'border-purple-300 bg-purple-50',
   }
   const cls = palette[data.nodeType] ?? 'border-slate-200 bg-white'
   return (
@@ -148,6 +148,7 @@ export default function MindMapFlow({ treeRoots = [] }: MindMapFlowProps) {
   return (
     <div className="h-full min-h-[280px] w-full rounded-xl border border-slate-200/80 bg-white dark:border-neutral-800 dark:bg-[#141414]">
       <ReactFlow
+        className="mindmap-react-flow"
         nodes={nodes}
         edges={edges}
         onNodesChange={onNodesChange}
