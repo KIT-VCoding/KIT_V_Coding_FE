@@ -12,14 +12,6 @@ function IconGithub({ className }: { className?: string }) {
   )
 }
 
-function IconExternal({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-      <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
 function IconCommitHistory({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -33,11 +25,11 @@ function IconCommitHistory({ className }: { className?: string }) {
 
 /** 사이드바 — GitHub 버튼 */
 const repoGithubCompactClass =
-  'inline-flex w-full min-w-0 items-center justify-between gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-[11px] font-semibold text-slate-800 shadow-sm transition hover:border-purple-300 hover:bg-white hover:text-purple-900 dark:border-neutral-600 dark:bg-neutral-800/80 dark:text-slate-100 dark:hover:border-purple-500 dark:hover:bg-neutral-800 sm:text-xs'
+  'inline-flex w-full min-w-0 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-[11px] font-semibold text-slate-800 shadow-sm transition hover:border-purple-300 hover:bg-white hover:text-purple-900 dark:border-neutral-600 dark:bg-neutral-800/80 dark:text-slate-100 dark:hover:border-purple-500 dark:hover:bg-neutral-800 sm:text-xs'
 
 /** 사이드바 — 커밋 버튼 */
 const commitInHeaderClass =
-  'inline-flex w-full min-w-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-800 shadow-sm transition hover:border-purple-300 hover:bg-purple-50 hover:text-purple-900 dark:border-neutral-600 dark:bg-neutral-900/50 dark:text-slate-100 dark:hover:border-purple-500 dark:hover:bg-purple-950/40 sm:text-xs'
+  'inline-flex w-full min-w-0 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-800 shadow-sm transition hover:border-purple-300 hover:bg-purple-50 hover:text-purple-900 dark:border-neutral-600 dark:bg-neutral-900/50 dark:text-slate-100 dark:hover:border-purple-500 dark:hover:bg-purple-950/40 sm:text-xs'
 
 const REPOS = [
   {
@@ -163,17 +155,6 @@ export default function UpdatesPage() {
     void load()
   }, [load])
 
-  const selectedLabel = useMemo(() => {
-    const d = new Date(`${selectedYmd}T12:00:00+09:00`)
-    return new Intl.DateTimeFormat('ko-KR', {
-      timeZone: 'Asia/Seoul',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      weekday: 'short',
-    }).format(d)
-  }, [selectedYmd])
-
   return (
     <div className="relative flex h-full min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden bg-white/90 shadow-sm backdrop-blur-md dark:bg-[#141414]">
       {error ? (
@@ -192,31 +173,22 @@ export default function UpdatesPage() {
         >
           <div className="scrollbar-chat flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-y-contain px-3 py-3">
             <div className="space-y-2 border-b border-slate-200/80 pb-3 dark:border-neutral-700">
-              <div className="flex flex-col gap-2">
-                {REPOS.map((meta) => (
-                  <a
-                    key={`gh-${meta.id}`}
-                    href={meta.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    title={meta.url}
-                    aria-label={`${meta.githubLabel} 저장소 열기`}
-                    className={repoGithubCompactClass}
-                  >
-                    <span className="inline-flex min-w-0 items-center gap-1">
+              {REPOS.map((meta) => {
+                const commitsUrl = `${meta.url}/commits/main`
+                return (
+                  <div key={`repo-row-${meta.id}`} className="grid grid-cols-2 gap-2">
+                    <a
+                      href={meta.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      title={meta.url}
+                      aria-label={`${meta.githubLabel} 저장소 열기`}
+                      className={repoGithubCompactClass}
+                    >
                       <IconGithub className="h-3.5 w-3.5 shrink-0 text-slate-700 dark:text-slate-200" />
                       <span className="truncate">{meta.githubLabel}</span>
-                    </span>
-                    <IconExternal className="h-3 w-3 shrink-0 opacity-70" />
-                  </a>
-                ))}
-              </div>
-              <div className="flex flex-col gap-2">
-                {REPOS.map((meta) => {
-                  const commitsUrl = `${meta.url}/commits/main`
-                  return (
+                    </a>
                     <a
-                      key={`cm-${meta.id}`}
                       href={commitsUrl}
                       target="_blank"
                       rel="noreferrer"
@@ -227,32 +199,32 @@ export default function UpdatesPage() {
                       <IconCommitHistory className="h-3.5 w-3.5 shrink-0 text-purple-600 dark:text-purple-400" />
                       <span className="truncate">{meta.commitLabel}</span>
                     </a>
-                  )
-                })}
-              </div>
+                  </div>
+                )
+              })}
             </div>
 
-            <p className="mt-3 text-center text-sm font-semibold text-slate-900 dark:text-white">{selectedLabel}</p>
-            <div className="mt-3 grid grid-cols-4 gap-2" role="tablist" aria-label="4월 6일부터 13일까지">
+            <div className="mt-3 space-y-2" role="tablist" aria-label="4월 6일부터 13일까지">
               {SELECTABLE_YMD.map((ymd) => {
-                const day = Number(ymd.slice(8))
                 const selected = selectedYmd === ymd
+                const [y, m, d] = ymd.split('-')
+                const label = `${Number(y)}.${Number(m)}.${Number(d)} (${weekdayShortKo(ymd)})`
                 return (
                   <button
                     key={ymd}
                     type="button"
                     role="tab"
                     aria-selected={selected}
-                    aria-label={`4월 ${day}일 ${weekdayShortKo(ymd)}`}
+                    aria-label={label}
                     onClick={() => setSelectedYmd(ymd)}
-                    className={`flex min-h-[2.85rem] flex-col items-center justify-center rounded-lg border px-0.5 py-1.5 text-center transition ${
+                    className={`flex w-full items-center justify-start gap-1.5 rounded-lg border px-3 py-2 text-left text-sm transition ${
                       selected
                         ? 'border-purple-500 bg-purple-50 text-purple-900 shadow-sm dark:border-purple-500 dark:bg-purple-950/50 dark:text-purple-100'
                         : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:border-neutral-600 dark:bg-neutral-900/40 dark:text-slate-200 dark:hover:border-neutral-500 dark:hover:bg-neutral-800'
                     }`}
                   >
-                    <span className="text-base font-bold tabular-nums leading-none">{day}</span>
-                    <span className="mt-0.5 text-[9px] font-medium opacity-80">{weekdayShortKo(ymd)}</span>
+                    <span className="font-semibold tabular-nums">{`${y}.${m}.${d}`}</span>
+                    <span className="text-xs opacity-80">{`(${weekdayShortKo(ymd)})`}</span>
                   </button>
                 )
               })}
@@ -261,16 +233,16 @@ export default function UpdatesPage() {
         </aside>
 
         <main className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-white/30 dark:bg-[#141414]/90">
-          <div className="scrollbar-chat flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-y-contain px-4 py-4 sm:px-6 sm:py-6">
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-4 py-4 sm:px-6 sm:py-6">
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">업데이트</h1>
 
-            <div className="mt-6 max-w-3xl space-y-8">
+            <div className="mt-4 grid min-h-0 flex-1 max-w-6xl grid-cols-1 gap-4 lg:grid-cols-2">
               {REPOS.map((meta, i) => {
                 const commits = i === 0 ? beCommits : feCommits
                 return (
                   <section
                     key={meta.id}
-                    className="rounded-2xl border border-slate-200/90 bg-white/85 p-5 shadow-sm dark:border-neutral-700 dark:bg-[#1c1c1c]/95 sm:p-6"
+                    className="flex h-full min-h-0 flex-col rounded-2xl border border-slate-200/90 bg-white/85 p-4 shadow-sm dark:border-neutral-700 dark:bg-[#1c1c1c]/95 sm:p-5"
                   >
                     <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{meta.label}</h2>
 
@@ -285,36 +257,38 @@ export default function UpdatesPage() {
                         선택한 날짜(한국 기준)에 커밋이 없습니다.
                       </p>
                     ) : (
-                      <ol className="mt-4 space-y-2 text-sm">
-                        {commits.map((c) => {
-                          const iso = c.commit.author?.date ?? ''
-                          const when = iso
-                            ? new Intl.DateTimeFormat('ko-KR', {
-                                timeZone: 'Asia/Seoul',
-                                dateStyle: 'medium',
-                                timeStyle: 'short',
-                              }).format(new Date(iso))
-                            : ''
-                          return (
-                            <li key={c.sha}>
-                              <a
-                                href={c.html_url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="block rounded-lg border border-transparent px-2 py-2 transition hover:border-slate-200 hover:bg-slate-50 dark:hover:border-neutral-600 dark:hover:bg-neutral-800/80"
-                              >
-                                <span className="font-medium text-slate-900 dark:text-slate-100">
-                                  {firstLineMessage(c.commit.message)}
-                                </span>
-                                <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">
-                                  {when} ·{' '}
-                                  <code className="rounded bg-slate-100 px-1 dark:bg-neutral-900">{c.sha.slice(0, 7)}</code>
-                                </span>
-                              </a>
-                            </li>
-                          )
-                        })}
-                      </ol>
+                      <div className="scrollbar-chat mt-3 min-h-0 flex-1 overflow-y-auto pr-1">
+                        <ol className="space-y-1.5 text-sm">
+                          {commits.map((c) => {
+                            const iso = c.commit.author?.date ?? ''
+                            const when = iso
+                              ? new Intl.DateTimeFormat('ko-KR', {
+                                  timeZone: 'Asia/Seoul',
+                                  dateStyle: 'medium',
+                                  timeStyle: 'short',
+                                }).format(new Date(iso))
+                              : ''
+                            return (
+                              <li key={c.sha}>
+                                <a
+                                  href={c.html_url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="block rounded-lg border border-transparent px-2 py-1.5 transition hover:border-slate-200 hover:bg-slate-50 dark:hover:border-neutral-600 dark:hover:bg-neutral-800/80"
+                                >
+                                  <span className="font-medium text-slate-900 dark:text-slate-100">
+                                    {firstLineMessage(c.commit.message)}
+                                  </span>
+                                  <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">
+                                    {when} ·{' '}
+                                    <code className="rounded bg-slate-100 px-1 dark:bg-neutral-900">{c.sha.slice(0, 7)}</code>
+                                  </span>
+                                </a>
+                              </li>
+                            )
+                          })}
+                        </ol>
+                      </div>
                     )}
                   </section>
                 )
